@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Commerce Basic Project</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            padding: 15px;
+        }
+
+        nav a {
+            margin: 10px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        section {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            margin: 10px;
+            padding: 15px;
+            display: inline-block;
+            border-radius: 5px;
+        }
+
+        .btn {
+            background: blue;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        form input {
+            margin: 10px;
+            padding: 8px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My E-Commerce Website</h1>
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('buyer')">Buyer</a>
+        <a onclick="showSection('seller')">Seller</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+    <h2>Welcome</h2>
+    <p>Select Buyer or Seller to continue</p>
+</section>
+
+<!-- BUYER -->
+<section id="buyer">
+    <h2>Buyer Dashboard</h2>
+
+    <div class="card">Product 1</div>
+    <div class="card">Product 2</div>
+    <div class="card">Product 3</div>
+
+    <br>
+    <div class="btn" onclick="showSection('buyerReg')">Register as Buyer</div>
+</section>
+
+<!-- SELLER -->
+<section id="seller">
+    <h2>Seller Dashboard</h2>
+    <p>Manage your products here</p>
+
+    <div class="btn" onclick="showSection('sellerReg')">Register as Seller</div>
+</section>
+
+<!-- BUYER REGISTRATION -->
+<section id="buyerReg">
+    <h2>Buyer Registration</h2>
+
+    <form>
+        <input type="text" placeholder="Full Name" required><br>
+        <input type="email" placeholder="Email" required><br>
+        <input type="password" placeholder="Password" required><br>
+        <button type="submit">Register</button>
+    </form>
+
+    <br>
+    <div class="btn" onclick="showSection('home')">Back</div>
+</section>
+
+<!-- SELLER REGISTRATION -->
+<section id="sellerReg">
+    <h2>Seller Registration</h2>
+
+    <form>
+        <input type="text" placeholder="Store Name" required><br>
+        <input type="email" placeholder="Email" required><br>
+        <input type="password" placeholder="Password" required><br>
+        <button type="submit">Register</button>
+    </form>
+
+    <br>
+    <div class="btn" onclick="showSection('home')">Back</div>
+</section>
+
+<script>
+    function showSection(id) {
+        let sections = document.querySelectorAll("section");
+        sections.forEach(sec => sec.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+    }
+</script>
+
+</body>
+</html>
